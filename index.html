@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="./style.css" rel="stylesheet" >
+    </head>
+<body>
+   
+
+    <div id="heading">
+    <h1  id="sony" class="mt-5"><center>TODO-LIST APP</center></h1>
+    <div    id="sunaina" class="d-flex  justify-content-center align-items-center  gap-2 mt-4">
+        <input  id="inputTag" type="text" placeholder="Enter Daily Routine Task Here"/>
+        <button  id="ghasipha" onclick=addtodos()>ADD TASK</button>
+        
+
+    </div>
+    
+<p id="successMsg" class="text-success text-center mt-3" style="display:none;">
+  ✅ Task successfully added
+</p>
+    <div id="container" class="d-flex flex-column justify-content-center align-items-center mt-4 gap-2">
+        
+        
+        
+    </div>
+    
+    </div>
+    
+  <script>
+     let todoslist=[]
+ 
+
+
+let todocontainer=document.getElementById('container');
+
+
+let inputTag=document.getElementById("inputTag");
+function addtodos(){
+
+if(inputTag.value.trim()  !==""){
+    todoslist.push({
+        tittle:inputTag.value
+    })
+    showtodos();
+    inputTag.value="";
+    successMsg.style.display = "block";
+
+    
+    setTimeout(() => {
+      successMsg.style.display = "none";
+    }, 500);
+
+    console.log(todoslist)
+}else{
+    alert("please eneter something");
+}
+
+}
+
+
+function handledelete(pos){
+    todoslist.splice(pos,1)
+    showtodos();
+    console.log(todoslist)
+    
+}
+
+function handleEdit(pos){
+    let updatedtittle=prompt("enter updated tittle here");
+    todoslist[pos].tittle=updatedtittle;
+    showtodos();
+}
+
+
+function  showtodos(){
+
+    todocontainer.innerHTML=" ";
+    let  newTag=document.createElement('newTag');
+   todoslist. forEach((ele,index)=>{
+        newTag.innerHTML=`<div><input id="task" type="text" value="${ele.tittle}" readonly />
+        
+        <button  id="todo"  onClick=handleEdit(${index})>edit</button>
+        <button  id="soo" onClick=handledelete(${index})>delete</button></div>
+        <div> `
+            todocontainer.innerHTML=todocontainer.innerHTML+newTag.innerHTML
+    })
+   
+
+
+}
+showtodos();
+
+
+  </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    
+</body>
+</html>
